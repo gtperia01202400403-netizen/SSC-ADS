@@ -161,7 +161,7 @@ body.ssc-js-particles .ssc-spore { display: none; }
 
 .st-key-tree_hero {
   position: relative;
-  width: 260px !important;
+  width: 280px !important;
   min-height: 270px;
   max-width: 100%;
   margin: 0 auto 8px auto;
