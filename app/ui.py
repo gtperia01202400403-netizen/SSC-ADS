@@ -140,11 +140,35 @@ body.ssc-js-particles .ssc-spore { display: none; }
 .ssc-sep { border: 0; border-top: 1px solid var(--surface-container); margin: 8px 0 4px 0; }
 
 /* ---- Landing hero: tree, aura and cue ------------------------------------------- */
-.st-key-ssc_hero { min-height: 68vh; align-items: center; justify-content: center; text-align: center; gap: 0; animation: sscFadeIn 0.28s cubic-bezier(0.16, 1, 0.3, 1); }
+.st-key-ssc_hero {
+  min-height: 68vh;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0;
+  width: 100% !important;
+  animation: sscFadeIn 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.st-key-ssc_hero > [data-testid="stElementContainer"],
+.st-key-ssc_hero > [data-testid="stLayoutWrapper"],
+.st-key-ssc_hero > [data-testid="stVerticalBlock"],
+.st-key-ssc_hero [data-testid="stMarkdownContainer"] {
+  width: 100% !important;
+  max-width: 100%;
+}
 .st-key-ssc_test { gap: 1.5rem; animation: sscFadeIn 0.28s cubic-bezier(0.16, 1, 0.3, 1); }
 @keyframes sscFadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 
-.st-key-tree_hero { position: relative; width: fit-content !important; max-width: 100%; margin: 0 auto 8px auto; align-items: center; gap: 0; border-radius: 28px; }
+.st-key-tree_hero {
+  position: relative;
+  width: 260px !important;
+  min-height: 270px;
+  max-width: 100%;
+  margin: 0 auto 8px auto;
+  align-items: center;
+  gap: 0;
+  border-radius: 28px;
+}
 .st-key-tree_hero > [data-testid="stElementContainer"]:has(button),
 .st-key-tree_hero > [data-testid="stLayoutWrapper"]:has(button) {
   position: absolute !important; inset: 0; width: 100% !important; height: 100% !important; margin: 0 !important; opacity: 0; z-index: 5;
@@ -335,9 +359,6 @@ def tree_html() -> str:
 # --------------------------------------------------------------------------------------
 # Floating particles: always on, no toggle
 # --------------------------------------------------------------------------------------
-# The script is copied into the parent page so the canvas outlives the (zero-height) component
-# iframe and keeps animating while the user moves between pages. Streamlit strips <script> from
-# st.markdown, which is why this goes through a component.
 PARTICLES_JS = """
 <script>
 (function () {
@@ -441,7 +462,7 @@ def render_particles() -> None:
             from streamlit.components.v1 import html as component_html
 
             component_html(PARTICLES_JS, height=0)
-        except Exception:  # the CSS fallback above keeps the particles going
+        except Exception:
             pass
 
 
@@ -461,7 +482,6 @@ def render_topnav(pages: list, current) -> None:
             for page in pages:
                 st.page_link(page, label=page.title)
 
-    # Belt and braces for the active pill, in case a Streamlit version omits aria-current.
     path = (getattr(current, "url_path", "") or "").strip("/")
     suffix = f"/{path}" if path else "/"
     st.markdown(
